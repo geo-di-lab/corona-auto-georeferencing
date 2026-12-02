@@ -149,6 +149,7 @@ dependencies = [
   "rfc3986-validator==0.1.1",
   "rfc3987-syntax==1.1.0",
   "rpds-py==0.30.0",
+  "scipy>=1.18.1",
   "scooby==0.11.2",
   "send2trash==2.1.0",
   "setuptools==81.0.0",
@@ -159,6 +160,7 @@ dependencies = [
   "sympy==1.14.0",
   "tabulate==0.10.0",
   "terminado==0.18.1",
+  "tifffile>=2026.11.12",
   "tinycss2==1.4.0",
   "torch==2.11.0",
   "torchvision==0.26.0",
@@ -180,3 +182,15 @@ dependencies = [
   "xyzservices==2026.3.0",
   "yarl==1.24.5",
 ]
+
+# torch and torchvision come from PyTorch's CUDA 12.8 index, not from PyPI. The PyPI wheels for Windows
+# are CPU-only, so LightGlue could not use the GPU. CUDA 12.8 is the oldest build for RTX 50-series GPUs.
+# explicit = true: only the packages named in [tool.uv.sources] use this index.
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchvision = [{ index = "pytorch-cu128" }]

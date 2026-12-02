@@ -52,8 +52,12 @@ def map_tensor(input_, func: Callable):
         return input_
 
 
-def batch_to_device(batch: dict, device: str = "cpu", non_blocking: bool = True):
-    """Move batch (dict) to device"""
+def batch_to_device(batch: dict, device: str = "cpu", non_blocking: bool = False):
+    """Move batch (dict) to device.
+
+    non_blocking is False by default. A non-blocking copy from the GPU to ordinary CPU memory can return
+    before the data has arrived, so the CPU tensor can hold random values (for example a match index of
+    1001668137 for 2048 keypoints)."""
 
     def _func(tensor):
         return tensor.to(device=device, non_blocking=non_blocking).detach()
